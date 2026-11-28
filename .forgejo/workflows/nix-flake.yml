@@ -7,35 +7,25 @@ on:
 
 jobs:
   update-lockfile:
-    runs-on: nix
+    runs-on: ubuntu-latest
+    env:
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+        build-users-group =
     steps:
-      - name: Get repo info
-        id: repo
-        run: |
-          echo "full_name=${GITHUB_REPOSITORY}" >> "$GITHUB_OUTPUT"
-          echo "server_url=${GITHUB_SERVER_URL}" >> "$GITHUB_OUTPUT"
-
-      - name: Checkout (git manuel)
-        env:
-          REPO_URL: ${{ steps.repo.outputs.server_url }}/${{ steps.repo.outputs.full_name }}.git
-          FORGEJO_TOKEN: ${{ secrets.GITEA_TOKEN }}
-          REPO_FULL_NAME: ${{ steps.repo.outputs.full_name }}
-        run: |
-          git clone "${REPO_URL}" .
-          git remote set-url origin "https://oauth2:${FORGEJO_TOKEN}@git.enium.eu/${REPO_FULL_NAME}.git"
-          git config user.name "Flake Updater"
-          git config user.email "no-reply@enium.eu"
-
-      - name: Enable flakes
-        run: |
-          mkdir -p ~/.config/nix
-          echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.GITEA_TOKEN }}
 
       - name: Check last commit author
         id: lastcommit
         run: |
           LAST_AUTHOR_EMAIL=$(git log -1 --pretty=format:'%ae')
           echo "Last commit author email: ${LAST_AUTHOR_EMAIL}"
+          echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           if [ "${LAST_AUTHOR_EMAIL}" = "no-reply@enium.eu" ]; then
             echo "is_bot=true" >> "$GITHUB_OUTPUT"
           else
@@ -61,24 +51,29 @@ jobs:
       - name: Check build framework
         run: nix run nixpkgs#home-manager -- build --flake .#framework
 
-      - name: Commit (amend)
-        if: steps.update.outputs.changed == 'true' && steps.lastcommit.outputs.is_bot == 'true'
+      - name: Commit
+        if: steps.update.outputs.changed == 'true'
+        env:
+          IS_BOT: ${{ steps.lastcommit.outputs.is_bot }}
         run: |
+          git config user.name "Flake Updater"
+          git config user.email "no-reply@enium.eu"
           git add flake.lock
-          git commit --amend --no-edit
-
-      - name: Commit (new)
-        if: steps.update.outputs.changed == 'true' && steps.lastcommit.outputs.is_bot == 'false'
-        run: |
-          git add flake.lock
-          git commit -m "chore(nix[flake]): update flake.lock"
+          if [ "${IS_BOT}" = "true" ]; then
+            git commit --amend --no-edit
+          else
+            git commit -m "chore(nix[flake]): update flake.lock"
+          fi
 
       - name: Push
         if: steps.update.outputs.changed == 'true'
+        env:
+          IS_BOT: ${{ steps.lastcommit.outputs.is_bot }}
+          BASE_SHA: ${{ steps.lastcommit.outputs.base_sha }}
         run: |
-          git fetch origin master
-          if [ "${{ steps.lastcommit.outputs.is_bot }}" = "true" ]; then
-            git push --force-with-lease origin HEAD:master
+          if [ "${IS_BOT}" = "true" ]; then
+            # Refuse the push if master moved while the builds were running
+            git push --force-with-lease="master:${BASE_SHA}" origin HEAD:master
           else
             git push origin HEAD:master
           fi
