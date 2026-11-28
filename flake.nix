@@ -2,7 +2,7 @@
   description = "Full nixos configuration of home-manager";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/master";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     claude-cage = {
       url = "github:EniumRaphael/claude-cage";
