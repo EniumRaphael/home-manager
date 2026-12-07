@@ -132,18 +132,6 @@
           system = "x86_64-linux";
           path = ./host/cluster.nix;
         };
-        mac = {
-          system = "aarch64-darwin";
-          path = ./host/mac.nix;
-        };
-        asahi = {
-          system = "aarch64-linux";
-          path = ./host/asahi.nix;
-        };
-        rasberry = {
-          system = "aarch64-linux";
-          path = ./host/rasberry.nix;
-        };
       };
 
     in
