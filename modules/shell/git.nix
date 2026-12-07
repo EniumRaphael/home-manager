@@ -42,6 +42,7 @@ in
             "pp" = "pull";
             "rb" = "rebase";
             "ss" = "status --short";
+            "sw" = "switch";
             "rbi" = "rebase -i";
           };
           core = {
