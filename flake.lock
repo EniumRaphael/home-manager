@@ -617,11 +617,11 @@
         "nixvim": "nixvim_2"
       },
       "locked": {
-        "lastModified": 1796771792,
-        "narHash": "sha256-FTwTZGe0GmdoYCsatGpVsFzv9CVVchKalgF/Jh3QuTI=",
+        "lastModified": 1796772096,
+        "narHash": "sha256-pfzfO6JLFjns9WMoaRpz0GXkFXutJmA91xoU1y3A/ZQ=",
         "owner": "EniumRaphael",
         "repo": "nixvim",
-        "rev": "5556de43a109500d69a5fc0ee2b180e682fd5bf8",
+        "rev": "075cc5b8e10f33052f0faeb6bd31bf4bca37ae25",
         "type": "github"
       },
       "original": {
@@ -820,11 +820,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796767209,
-        "narHash": "sha256-+jowhQ2TfEX6jqEBIHOrjzLiBjCNW7wtuXSty7u1HCE=",
+        "lastModified": 1796780656,
+        "narHash": "sha256-4BFwk7Z7GRmVexZXfxbycwE7QbY7pkIK6osi5SO2SpI=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "054ea84e6353ce18f5c3356f7055721122003f81",
+        "rev": "47a75f6cf0cb57dc0383bc122fdac174f44eb829",
         "type": "github"
       },
       "original": {
