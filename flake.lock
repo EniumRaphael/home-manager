@@ -618,11 +618,11 @@
         "nixvim": "nixvim_2"
       },
       "locked": {
-        "lastModified": 1796847050,
-        "narHash": "sha256-pfzfO6JLFjns9WMoaRpz0GXkFXutJmA91xoU1y3A/ZQ=",
+        "lastModified": 1796847739,
+        "narHash": "sha256-szmrJC4jY5xmgL+bpo+27sZx9PfUAWjIju26wUrw4SE=",
         "owner": "EniumRaphael",
         "repo": "nixvim",
-        "rev": "cd40f63788f6cb2b93d3a15833e9b8c6ebb674a2",
+        "rev": "c45a5762a6f6fc9e12a9ade48b9481794c953b1c",
         "type": "github"
       },
       "original": {
