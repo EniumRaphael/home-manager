@@ -127,37 +127,31 @@ in
           pinsForceAction = "remove";
           pins = {
             "Claude" = {
-              id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
               url = "https://claude.ai";
               position = 101;
               isEssential = true;
             };
             "YouTube" = {
-              id = "b2c3d4e5-f6a7-8901-bcde-f12345678901";
               url = "https://www.youtube.com";
               position = 104;
               isEssential = true;
             };
             "Enium Auth" = {
-              id = "d4e5f6a7-b8c9-0123-defa-234567890123";
               url = "https://auth.enium.eu";
               position = 102;
               isEssential = true;
             };
             "Github" = {
-              id = "d4e5f6a7-b8c9-0123-defa-234567890122";
               url = "https://github.com";
               position = 105;
               isEssential = true;
             };
             "42 Intra" = {
-              id = "c3d4e5f6-a7b8-9012-cdef-123456789012";
               url = "https://intra.42.fr";
               position = 103;
               isEssential = true;
             };
             "Friends42" = {
-              id = "c3d4e5f6-a7b8-9012-cdef-123456789011";
               url = "https://friends.42paris.fr";
               position = 106;
               isEssential = true;
