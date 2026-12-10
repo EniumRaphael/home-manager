@@ -146,6 +146,14 @@
       ) hosts;
 
       homeModules = lib.mapAttrs (_: h: h.path) hosts;
+      formatter =
+        lib.genAttrs
+          [
+            "x86_64-linux"
+            "aarch64-linux"
+            "aarch64-darwin"
+          ]
+          (system: (pkgsFor system).nixfmt);
       devShells =
         lib.genAttrs
           [
