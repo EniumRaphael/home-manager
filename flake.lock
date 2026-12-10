@@ -176,11 +176,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796531802,
-        "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
+        "lastModified": 1796789813,
+        "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
+        "rev": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
         "type": "github"
       },
       "original": {
@@ -618,11 +618,11 @@
         "nixvim": "nixvim_2"
       },
       "locked": {
-        "lastModified": 1796847739,
-        "narHash": "sha256-szmrJC4jY5xmgL+bpo+27sZx9PfUAWjIju26wUrw4SE=",
+        "lastModified": 1796861622,
+        "narHash": "sha256-DHxHvLgAUZGoxCZfmOjDYVe5ECEkeiJdLS4+kVM224Y=",
         "owner": "EniumRaphael",
         "repo": "nixvim",
-        "rev": "c45a5762a6f6fc9e12a9ade48b9481794c953b1c",
+        "rev": "57961081246718e33cf93f94a4a50a6fe0244d13",
         "type": "github"
       },
       "original": {
@@ -821,11 +821,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796783385,
+        "lastModified": 1796851838,
         "narHash": "sha256-MJUrce5yX8crZJeCWriCmWx2KjRMkcW1z0jvgNGBxBU=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "8e7442c057db097f2b405d91f239ba9acef4a0b3",
+        "rev": "b0dbb6b4c5bf1e5b65eb93d76070d3069fead557",
         "type": "github"
       },
       "original": {
