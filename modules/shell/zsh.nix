@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  gpgFingerprint,
   ...
 }:
 
@@ -25,6 +26,15 @@ in
         zoxide
         unzip
       ];
+    };
+
+    services = {
+      gpg-agent = lib.mkIf (gpgFingerprint != null) {
+        enable = true;
+        enableSshSupport = true;
+        pinentry.package = pkgs.pinentry-tty;
+      };
+      ssh-agent.enable = gpgFingerprint == null;
     };
 
     programs = {
@@ -102,9 +112,6 @@ in
           [ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ] && source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
           [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ] && source '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
           [ -f /etc/zshenv ] && source /etc/zshenv
-          if ! pgrep -u "$USER" ssh-agent > /dev/null; then
-            eval "$(ssh-agent -s)"
-          fi
         '';
         initContent = lib.mkMerge [
           (lib.mkAfter ''
