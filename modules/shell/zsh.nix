@@ -77,7 +77,7 @@ in
           "cls" = "clear";
           "vim" = "nvim";
           "nrs" = "sudo nixos-rebuild switch --flake /etc/nixos#$(hostname) |& nom";
-          "hms" = "home-manager switch --flake ~/.config/home-manager#$(hostname) --impure |& nom";
+          "hms" = "home-manager switch --flake ~/.config/home-manager#$(hostname) |& nom";
           "ls" = "eza -h --icons=always";
           "ll" = "ls -l";
           "l" = "ls -l";
