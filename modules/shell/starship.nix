@@ -6,7 +6,7 @@
 }:
 
 let
-  cfg = config.shell.tools.starship;
+  cfg = config.shell.enable && config.shell.tools.starship;
 in
 {
   config = lib.mkIf cfg {

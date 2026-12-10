@@ -6,7 +6,7 @@
 }:
 
 let
-  cfg = config.shell.tools.git;
+  cfg = config.shell.enable && config.shell.tools.git;
 in
 {
   config = lib.mkIf cfg {

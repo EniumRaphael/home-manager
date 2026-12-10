@@ -6,7 +6,7 @@
 }:
 
 let
-  cfg = config.shell.tools.tmux;
+  cfg = config.shell.enable && config.shell.tools.tmux;
 in
 {
   config = lib.mkIf cfg {
