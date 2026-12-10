@@ -16,6 +16,11 @@ in
       };
       git = {
         enable = true;
+        signing = lib.mkIf (gpgFingerprint != null) {
+          key = gpgFingerprint;
+          format = "openpgp";
+          signByDefault = true;
+        };
         ignores = [
           ".DS_Store"
           "*.swp"
@@ -58,11 +63,6 @@ in
           user = {
             name = "Raphael Parodi";
             email = "raphael@parodi.pro";
-          };
-          signing = lib.mkIf (gpgFingerprint != null) {
-            key = gpgFingerprint;
-            format = "openpgp";
-            signByDefault = true;
           };
         };
       };
