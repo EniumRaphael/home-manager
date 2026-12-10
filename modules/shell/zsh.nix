@@ -149,7 +149,9 @@ in
           MANPAGER = "/bin/sh -c 'col -bx | bat -l man --style=plain --paging=always'";
           MANROFFOPT = "-c";
           EDITOR = "nvim";
-          FZF_CTRL_R_OPTS = "--layout reverse --bind='ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort' --header='Ctrl-Y pour copier'";
+          FZF_CTRL_R_OPTS = "--layout reverse --bind='ctrl-y:execute-silent(echo -n {2..} | ${
+            if pkgs.stdenv.hostPlatform.isDarwin then "pbcopy" else "${pkgs.wl-clipboard}/bin/wl-copy"
+          })+abort' --header='Ctrl-Y pour copier'";
         };
       };
     };
