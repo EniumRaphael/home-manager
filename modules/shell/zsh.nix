@@ -115,11 +115,6 @@ in
                 ${pkgs.bat}/bin/bat -p --color=always "$1"
               fi
             }
-
-            if [ -f "$HOME/.config/bat/themes/Catppuccin\ Mocha.tmTheme" ]; then
-              mkdir -p "$HOME/.config/bat/themes"
-              wget -P "$HOME/.config/bat/themes" https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
-            fi
           '')
           (lib.mkAfter ''
             zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
